@@ -1,0 +1,24 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #1f2a30; background: #f4f2ee; line-height: 1.5; }
+a { color: #14606b; }
+.topo { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem 5%; background: #123c44; }
+.topo a { color: #fff; text-decoration: none; }
+.marca { font-size: 1.4rem; font-weight: 700; }
+.topo nav { display: flex; gap: 1rem; }
+.topo nav a { padding: .3rem .2rem; border-bottom: 3px solid transparent; }
+.topo nav a.ativo { border-color: #f0b44c; }
+.conteudo { max-width: 1000px; margin: 0 auto; padding: 2rem 1rem; min-height: 70vh; }
+.filtros { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.5rem; }
+.filtros a { padding: .4rem 1rem; border: 1px solid #14606b; border-radius: 2rem; text-decoration: none; }
+.filtros a.ativo { background: #14606b; color: #fff; }
+.grelha { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; }
+.cartao { background: #fff; border: 1px solid #ddd8ce; border-radius: 8px; padding: 1.2rem; }
+.cartao h2 { font-size: 1.1rem; margin: .6rem 0; }
+.preco { font-size: 1.2rem; font-weight: 700; margin-bottom: 0; }
+.etiqueta { display: inline-block; padding: .15rem .6rem; border-radius: 4px; font-size: .8rem; font-weight: 600; }
+.etiqueta-venda { background: #d9ecdf; color: #1d5a33; }
+.etiqueta-arrendamento { background: #fbe9c6; color: #75500a; }
+.ficha { display: grid; grid-template-columns: max-content 1fr; gap: .4rem 1.5rem; background: #fff; padding: 1.2rem; border-radius: 8px; }
+.ficha dt { font-weight: 700; }
+.ficha dd { margin: 0; }
+.rodape { text-align: center; padding: 1rem; background: #123c44; color: #fff; }
