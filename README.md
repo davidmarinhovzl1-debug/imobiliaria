@@ -2,8 +2,8 @@
 
 Trabalho Prático 01 de Programação Web - Servidor I (CTeSP DWDM).
 
-- **Nome:** (preencher)
-- **Número:** (preencher)
+- **Nome:** (David Marques Teixeira Marinho)
+- **Número:** (22505843)
 - **Tema:** Imobiliária (imóveis e concelhos, relação 1:N, filtro por venda ou arrendamento)
 
 ## Como pôr a correr
@@ -20,6 +20,7 @@ Requisitos: PHP, Composer e MySQL.
 
 ## Declaração de uso de IA
 
-O código inicial deste projeto (migrations, modelos, seeders, controllers, rotas, views, CSS e este README) foi gerado pelo Claude (Anthropic) a partir do enunciado.
 
-Alterações feitas por mim: (descrever)
+Foi utilizada IA como apoio à criação e compreensão do código.
+
+Alterações feitas por mim: configuração do ambiente Laravel e MySQL, execução das migrations e seeders, testes da listagem, filtros e página 404 e publicação do projeto no GitHub.
