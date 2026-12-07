@@ -13,7 +13,7 @@ return new class extends Migration
             $table->foreignId('concelho_id')->constrained('concelhos');
             $table->string('titulo', 150);
             $table->string('finalidade', 20);
-            $table->string('tipologia', 10)->nullable(); // um terreno não tem tipologia
+            $table->string('tipologia', 10)->nullable();
             $table->unsignedInteger('preco');
             $table->unsignedInteger('area');
             $table->date('data_publicacao');

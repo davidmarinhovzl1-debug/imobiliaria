@@ -9,7 +9,6 @@ class ImovelSeeder extends Seeder
 {
     public function run(): void
     {
-        // concelho, título, finalidade, tipologia, preço, área, data, descrição
         $imoveis = [
             ['Santarém', 'Apartamento no centro histórico', 'venda', 'T2', 145000, 85, '2026-10-02', 'Apartamento remodelado, a poucos minutos a pé das Portas do Sol. Cozinha equipada e muita luz natural.'],
             ['Santarém', 'Estúdio perto do politécnico', 'arrendamento', 'T0', 420, 32, '2026-11-12', 'Estúdio mobilado, ideal para estudantes, com transportes à porta.'],
