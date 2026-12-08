@@ -9,7 +9,9 @@ class ConcelhoController extends Controller
 {
     public function index(): View
     {
-        $concelhos = Concelho::withCount('imoveis')->orderBy('nome')->get();
+        $concelhos = Concelho::withCount('imoveis')
+            ->orderBy('nome')
+            ->get();
 
         return view('concelhos.index', compact('concelhos'));
     }

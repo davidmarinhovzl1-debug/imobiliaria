@@ -12,4 +12,4 @@ Route::get('/imoveis/{imovel}', [ImovelController::class, 'show'])->name('imovei
 Route::get('/concelhos', [ConcelhoController::class, 'index'])->name('concelhos.index');
 Route::get('/concelhos/{concelho}', [ConcelhoController::class, 'show'])->name('concelhos.show');
 
-Route::fallback(fn () => abort(404));
+Route::fallback(fn () => abort(404))->name('fallback');

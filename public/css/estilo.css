@@ -1,24 +1,661 @@
-* { box-sizing: border-box; }
-body { margin: 0; font-family: system-ui, sans-serif; color: #1f2a30; background: #f4f2ee; line-height: 1.5; }
-a { color: #14606b; }
-.topo { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem 5%; background: #123c44; }
-.topo a { color: #fff; text-decoration: none; }
-.marca { font-size: 1.4rem; font-weight: 700; }
-.topo nav { display: flex; gap: 1rem; }
-.topo nav a { padding: .3rem .2rem; border-bottom: 3px solid transparent; }
-.topo nav a.ativo { border-color: #f0b44c; }
-.conteudo { max-width: 1000px; margin: 0 auto; padding: 2rem 1rem; min-height: 70vh; }
-.filtros { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.5rem; }
-.filtros a { padding: .4rem 1rem; border: 1px solid #14606b; border-radius: 2rem; text-decoration: none; }
-.filtros a.ativo { background: #14606b; color: #fff; }
-.grelha { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; }
-.cartao { background: #fff; border: 1px solid #ddd8ce; border-radius: 8px; padding: 1.2rem; }
-.cartao h2 { font-size: 1.1rem; margin: .6rem 0; }
-.preco { font-size: 1.2rem; font-weight: 700; margin-bottom: 0; }
-.etiqueta { display: inline-block; padding: .15rem .6rem; border-radius: 4px; font-size: .8rem; font-weight: 600; }
-.etiqueta-venda { background: #d9ecdf; color: #1d5a33; }
-.etiqueta-arrendamento { background: #fbe9c6; color: #75500a; }
-.ficha { display: grid; grid-template-columns: max-content 1fr; gap: .4rem 1.5rem; background: #fff; padding: 1.2rem; border-radius: 8px; }
-.ficha dt { font-weight: 700; }
-.ficha dd { margin: 0; }
-.rodape { text-align: center; padding: 1rem; background: #123c44; color: #fff; }
+:root {
+    --principal: #123c44;
+    --principal-claro: #14606b;
+    --dourado: #d6b478;
+    --fundo: #f5f4f0;
+    --texto: #1f2a30;
+    --secundario: #64748b;
+    --branco: #ffffff;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+    color: var(--texto);
+    background: var(--fundo);
+    line-height: 1.6;
+}
+
+a {
+    color: var(--principal-claro);
+}
+
+button,
+select {
+    font-family: inherit;
+}
+
+.topo {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 20px 6%;
+    background: var(--principal);
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.1);
+}
+
+.topo a {
+    color: white;
+    text-decoration: none;
+}
+
+.marca {
+    font-size: 25px;
+    font-weight: 750;
+    letter-spacing: -0.5px;
+}
+
+.topo nav {
+    display: flex;
+    gap: 30px;
+}
+
+.topo nav a {
+    padding: 6px 2px;
+    font-size: 15px;
+    border-bottom: 3px solid transparent;
+    transition: color 0.2s, border-color 0.2s;
+}
+
+.topo nav a:hover {
+    color: var(--dourado);
+}
+
+.topo nav a.ativo {
+    border-color: var(--dourado);
+}
+
+.conteudo {
+    width: 100%;
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 32px 24px 60px;
+    min-height: 80vh;
+}
+
+.banner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 420px;
+    background:
+        linear-gradient(
+            110deg,
+            rgba(9, 28, 35, 0.88),
+            rgba(9, 28, 35, 0.48)
+        ),
+        url('../imagens/imoveis/1/1.jpg');
+    background-color: #123c44;
+    background-size: cover;
+    background-position: center;
+    color: white;
+    padding: 65px 30px;
+    border-radius: 22px;
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.banner-etiqueta {
+    color: #e6ca94;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 18px;
+}
+
+.banner h1 {
+    font-size: clamp(32px, 5vw, 58px);
+    line-height: 1.15;
+    letter-spacing: -1.5px;
+    margin: 0 0 16px;
+    font-weight: 750;
+}
+
+.banner p {
+    font-size: 19px;
+    margin: 0 0 35px;
+    color: #e2e8f0;
+}
+
+.pesquisa {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    background: white;
+    padding: 14px;
+    border-radius: 14px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
+}
+
+.pesquisa select {
+    flex: 1;
+    min-width: 180px;
+    padding: 16px;
+    border: 1px solid #d5dce0;
+    border-radius: 9px;
+    background: #f8fafc;
+    color: var(--texto);
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.pesquisa button {
+    background: var(--principal);
+    color: white;
+    border: none;
+    border-radius: 9px;
+    padding: 16px 30px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.pesquisa button:hover {
+    background: var(--principal-claro);
+}
+
+.cabecalho-imoveis {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.subtitulo-secao {
+    color: var(--principal-claro);
+    font-size: 11px;
+    font-weight: 750;
+    letter-spacing: 2px;
+}
+
+.titulo-imoveis {
+    font-size: clamp(26px, 4vw, 36px);
+    letter-spacing: -0.7px;
+    margin: 5px 0;
+}
+
+.texto-secundario {
+    color: var(--secundario);
+    font-size: 15px;
+    margin: 0;
+}
+
+.total-imoveis {
+    color: var(--principal);
+    background: #e5eeeb;
+    padding: 8px 17px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.filtros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 28px;
+}
+
+.filtros a {
+    padding: 9px 23px;
+    background: white;
+    border: 1px solid #d4dfdf;
+    color: var(--principal);
+    border-radius: 30px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background 0.2s, color 0.2s;
+}
+
+.filtros a:hover,
+.filtros a.ativo {
+    background: var(--principal);
+    border-color: var(--principal);
+    color: white;
+}
+
+.filtros a.limpar-filtros {
+    background: transparent;
+    border-color: transparent;
+    text-decoration: underline;
+}
+
+.filtros a.limpar-filtros:hover {
+    color: var(--principal-claro);
+}
+
+.grelha {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.cartao {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: white;
+    border: 1px solid #e4e5e0;
+    border-radius: 17px;
+    padding: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
+    transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.cartao:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+}
+
+.foto-imovel,
+.sem-foto {
+    display: block;
+    width: 100%;
+    height: 245px;
+    object-fit: cover;
+    border-radius: 11px;
+    margin-bottom: 16px;
+}
+
+.sem-foto {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #e2e8f0;
+    color: #64748b;
+}
+
+.cartao h2 {
+    font-size: 19px;
+    line-height: 1.4;
+    margin: 12px 0 8px;
+    letter-spacing: -0.3px;
+}
+
+.cartao h2 a {
+    color: var(--texto);
+    text-decoration: none;
+}
+
+.cartao h2 a:hover {
+    color: var(--principal-claro);
+}
+
+.cartao p {
+    font-size: 14px;
+    color: var(--secundario);
+}
+
+.preco {
+    font-size: 26px;
+    font-weight: 750;
+    margin-bottom: 0;
+}
+
+.cartao .preco {
+    font-size: 25px;
+    color: var(--principal);
+    font-weight: 750;
+    margin-top: 12px;
+    margin-bottom: 18px;
+}
+
+.etiqueta {
+    display: inline-block;
+    align-self: flex-start;
+    padding: 5px 12px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 750;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.etiqueta-venda {
+    background: #dcefe3;
+    color: #23633e;
+}
+
+.etiqueta-arrendamento {
+    background: #f9edcf;
+    color: #805c16;
+}
+
+.botao-detalhes {
+    display: block;
+    text-align: center;
+    background: var(--principal);
+    color: white;
+    padding: 13px 20px;
+    border-radius: 9px;
+    margin-top: 18px;
+    text-decoration: none;
+    font-weight: 650;
+    font-size: 14px;
+    transition: background 0.2s;
+}
+
+.cartao .botao-detalhes {
+    margin-top: auto;
+}
+
+.botao-detalhes:hover {
+    background: var(--principal-claro);
+    color: white;
+}
+
+.sem-resultados {
+    grid-column: 1 / -1;
+    background: white;
+    padding: 50px 25px;
+    text-align: center;
+    border-radius: 16px;
+    border: 1px solid #e4e5e0;
+}
+
+.sem-resultados p {
+    color: var(--secundario);
+}
+
+.sem-resultados .botao-detalhes {
+    display: inline-block;
+}
+
+.galeria {
+    margin: 25px 0;
+}
+
+.galeria-principal {
+    position: relative;
+    overflow: hidden;
+    border-radius: 17px;
+    background: #e2e8f0;
+}
+
+.galeria-principal img {
+    display: block;
+    width: 100%;
+    height: clamp(240px, 50vw, 650px);
+    object-fit: cover;
+    cursor: zoom-in;
+}
+
+.seta {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.6);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 48px;
+    height: 48px;
+    font-size: 22px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.seta:hover {
+    background: var(--principal);
+}
+
+.anterior {
+    left: 18px;
+}
+
+.seguinte {
+    right: 18px;
+}
+
+.contador-fotos {
+    position: absolute;
+    bottom: 18px;
+    right: 18px;
+    background: rgba(0, 0, 0, 0.65);
+    color: white;
+    padding: 7px 16px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    pointer-events: none;
+}
+
+.miniaturas {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding: 15px 3px;
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+    scrollbar-color: var(--principal-claro) #e2e8f0;
+}
+
+.miniatura {
+    width: 130px;
+    height: 90px;
+    flex-shrink: 0;
+    object-fit: cover;
+    border-radius: 9px;
+    cursor: pointer;
+    opacity: 0.65;
+    border: 3px solid transparent;
+    transition: opacity 0.2s, border-color 0.2s;
+}
+
+.miniatura:hover {
+    opacity: 1;
+}
+
+.miniatura.ativa {
+    border-color: var(--principal-claro);
+    opacity: 1;
+}
+
+.miniaturas::-webkit-scrollbar {
+    height: 8px;
+}
+
+.miniaturas::-webkit-scrollbar-track {
+    background: #e2e8f0;
+    border-radius: 10px;
+}
+
+.miniaturas::-webkit-scrollbar-thumb {
+    background: var(--principal-claro);
+    border-radius: 10px;
+}
+
+.preco-detalhe {
+    font-size: clamp(30px, 5vw, 42px);
+    color: var(--principal);
+    margin: 28px 0;
+    letter-spacing: -0.5px;
+}
+
+.ficha {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 16px 35px;
+    background: white;
+    padding: 28px;
+    border-radius: 15px;
+    border: 1px solid #e4e5e0;
+}
+
+.ficha dt {
+    font-weight: 700;
+    color: var(--principal);
+}
+
+.ficha dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+#fotoAmpliada {
+    padding: 0;
+    border: none;
+    background: transparent;
+    max-width: 95vw;
+    max-height: 95vh;
+}
+
+#fotoAmpliada::backdrop {
+    background: rgba(0, 0, 0, 0.94);
+}
+
+#imagemAmpliada {
+    display: block;
+    max-width: 90vw;
+    max-height: 90vh;
+    object-fit: contain;
+    cursor: zoom-out;
+}
+
+.rodape {
+    text-align: center;
+    padding: 30px 20px;
+    background: var(--principal);
+    color: #dce6e8;
+    font-size: 14px;
+}
+
+a:focus-visible,
+button:focus-visible,
+select:focus-visible {
+    outline: 3px solid var(--dourado);
+    outline-offset: 3px;
+}
+
+@media (max-width: 1000px) {
+    .grelha {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .banner {
+        min-height: 380px;
+    }
+
+    .foto-imovel,
+    .sem-foto {
+        height: 230px;
+    }
+}
+
+@media (max-width: 600px) {
+    .topo {
+        padding: 15px 20px;
+    }
+
+    .marca {
+        font-size: 21px;
+    }
+
+    .topo nav {
+        gap: 15px;
+    }
+
+    .conteudo {
+        padding: 18px 15px 35px;
+    }
+
+    .banner {
+        padding: 40px 18px;
+        min-height: 360px;
+        border-radius: 15px;
+        margin-bottom: 35px;
+    }
+
+    .banner-etiqueta {
+        font-size: 10px;
+        letter-spacing: 1.5px;
+    }
+
+    .banner h1 {
+        font-size: 34px;
+    }
+
+    .banner p {
+        font-size: 15px;
+    }
+
+    .pesquisa {
+        flex-direction: column;
+        padding: 12px;
+    }
+
+    .pesquisa select {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .pesquisa button {
+        width: 100%;
+    }
+
+    .grelha {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 18px;
+    }
+
+    .cartao {
+        padding: 13px;
+    }
+
+    .foto-imovel,
+    .sem-foto {
+        height: 250px;
+    }
+
+    .filtros {
+        gap: 7px;
+    }
+
+    .filtros a {
+        padding: 8px 15px;
+        font-size: 13px;
+    }
+
+    .ficha {
+        padding: 18px;
+        gap: 10px 20px;
+    }
+
+    .miniatura {
+        width: 100px;
+        height: 70px;
+    }
+
+    .seta {
+        width: 38px;
+        height: 38px;
+        font-size: 18px;
+    }
+
+    .anterior {
+        left: 10px;
+    }
+
+    .seguinte {
+        right: 10px;
+    }
+}

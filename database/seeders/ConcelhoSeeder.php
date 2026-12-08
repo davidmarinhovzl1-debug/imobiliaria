@@ -10,14 +10,17 @@ class ConcelhoSeeder extends Seeder
     public function run(): void
     {
         $concelhos = [
-            ['nome' => 'Santarém', 'distrito' => 'Santarém'],
-            ['nome' => 'Vila Nova de Gaia', 'distrito' => 'Porto'],
-            ['nome' => 'Leiria', 'distrito' => 'Leiria'],
-            ['nome' => 'Sintra', 'distrito' => 'Lisboa'],
+            ['Porto', 'Porto'],
+            ['Vila Nova de Gaia', 'Porto'],
+            ['Matosinhos', 'Porto'],
+            ['Braga', 'Braga'],
         ];
 
-        foreach ($concelhos as $concelho) {
-            Concelho::create($concelho);
+        foreach ($concelhos as [$nome, $distrito]) {
+            Concelho::create([
+                'nome' => $nome,
+                'distrito' => $distrito,
+            ]);
         }
     }
 }

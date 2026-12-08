@@ -1,0 +1,75 @@
+#aurea-mapa-geral {
+    margin: 24px 0 30px;
+    padding: 22px 26px;
+    background: #fff;
+    border: 1px solid #e6e2d9;
+    border-radius: 16px;
+    box-shadow: 0 6px 22px rgba(16, 20, 20, .06);
+}
+#aurea-mapa-geral [hidden] { display: none !important; }
+#aurea-mapa-geral .am-barra, #aurea-mapa-geral .am-opcoes {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+#aurea-mapa-geral .am-marca {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    color: #806334;
+}
+#aurea-mapa-geral h2 { margin: 5px 0 0; font-size: clamp(18px, 2.2vw, 26px); color: #123c44; }
+#aurea-mapa-geral .am-botao, #aurea-mapa-geral .am-popup-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 13px 20px;
+    background: #101414;
+    color: #e2c99e;
+    border: 1px solid #c5a572;
+    border-radius: 9px;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background .2s, box-shadow .2s;
+}
+#aurea-mapa-geral .am-botao:hover, #aurea-mapa-geral .am-popup-link:hover {
+    background: #123c44;
+    box-shadow: 0 0 14px rgba(214, 180, 120, .25);
+    color: #f0d7a4;
+}
+#aurea-mapa-geral #am-painel { margin-top: 20px; }
+#aurea-mapa-geral .am-opcoes { margin-bottom: 12px; }
+#aurea-mapa-geral .am-legenda { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; font-size: 13px; }
+#aurea-mapa-geral .am-legenda span { display: inline-flex; gap: 7px; align-items: center; }
+#aurea-mapa-geral .am-legenda i { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+#aurea-mapa-geral .am-venda { background: #123c44; }
+#aurea-mapa-geral .am-renda { background: #101414; border: 2px solid #c5a572; }
+#aurea-mapa-geral .am-total, #aurea-mapa-geral .am-aviso { color: #64748b; }
+#aurea-mapa-geral .am-repor { background: #fff; border: 1px solid #d5c7ac; border-radius: 7px; padding: 8px 12px; color: #123c44; cursor: pointer; font: inherit; font-size: 12px; }
+#aurea-mapa-geral #am-mapa { width: 100%; height: 460px; border: 1px solid #d8c6a6; border-radius: 12px; overflow: hidden; position: relative; z-index: 0; background: #e8e7e3; }
+#aurea-mapa-geral .am-aviso, #aurea-mapa-geral #am-estado { font-size: 12px; margin: 12px 0 0; line-height: 1.5; }
+#aurea-mapa-geral #am-estado { margin: 0 0 12px; color: #80531b; }
+#aurea-mapa-geral .am-pin-icon { background: transparent; border: 0; }
+#aurea-mapa-geral .am-pin { width: 34px; height: 34px; display: grid; place-items: center; border: 2px solid #e2c99e; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); box-shadow: 0 3px 8px #0005; color: #fff; }
+#aurea-mapa-geral .am-pin b { transform: rotate(45deg); font-size: 12px; }
+#aurea-mapa-geral .am-pin.am-venda { border-color: #fff; }
+#aurea-mapa-geral .am-popup { width: 218px; max-width: 100%; color: #123c44; }
+#aurea-mapa-geral .am-popup img { display: block; width: 100%; height: 112px; object-fit: cover; border-radius: 8px; margin-bottom: 9px; }
+#aurea-mapa-geral .am-popup h3 { font-size: 15px; line-height: 1.3; margin: 5px 0; }
+#aurea-mapa-geral .am-popup p { margin: 6px 0; font-size: 12px; }
+#aurea-mapa-geral .am-popup strong { display: block; margin: 9px 0; font-size: 19px; }
+#aurea-mapa-geral .am-popup-link { width: 100%; box-sizing: border-box; padding: 9px 12px; font-size: 12px; }
+@media (max-width: 600px) {
+    #aurea-mapa-geral { padding: 16px; }
+    #aurea-mapa-geral .am-botao { width: 100%; }
+    #aurea-mapa-geral #am-mapa { height: 340px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    #aurea-mapa-geral .am-botao, #aurea-mapa-geral .am-popup-link { transition: none; }
+}

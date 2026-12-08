@@ -1,0 +1,139 @@
+.entrada-aurea {
+    position: fixed;
+    inset: 0;
+    z-index: 2147483640;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    isolation: isolate;
+    background: radial-gradient(ellipse at 50% 45%, #193335 0%, #101414 52%, #090b0b 100%);
+    color: #e2c99e;
+    font-family: inherit;
+    opacity: 1;
+    transition: opacity .32s ease, visibility .32s;
+    pointer-events: none;
+}
+
+.entrada-aurea::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(115deg, transparent 35%, rgba(214, 180, 120, .055) 50%, transparent 65%);
+    transform: translateX(-100%);
+    animation: aurea-luz 1.3s ease-out both;
+    pointer-events: none;
+}
+
+.entrada-aurea.a-sair {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.entrada-aurea-conteudo {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    gap: 20px;
+    width: min(80vw, 320px);
+    text-align: center;
+    animation: aurea-revelar .65s cubic-bezier(.2,.7,.2,1) both;
+}
+
+.entrada-aurea-logo {
+    width: min(64vw, 250px);
+    height: 190px;
+    object-fit: contain;
+    display: block;
+    filter: drop-shadow(0 0 22px rgba(214, 180, 120, .12));
+}
+
+.entrada-aurea-logo[hidden],
+.entrada-aurea-nome[hidden] {
+    display: none !important;
+}
+
+.entrada-aurea-nome {
+    min-height: 190px;
+    display: grid;
+    align-content: center;
+    gap: 8px;
+    font-family: Georgia, serif;
+    font-size: clamp(30px, 8vw, 44px);
+    letter-spacing: .22em;
+}
+
+.entrada-aurea-nome small {
+    font-family: inherit;
+    font-size: 11px;
+    letter-spacing: .35em;
+}
+
+.entrada-aurea-linha {
+    width: min(48vw, 180px);
+    height: 1px;
+    background: rgba(214, 180, 120, .22);
+    overflow: hidden;
+}
+
+.entrada-aurea-linha::after {
+    content: '';
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: #d6b478;
+    transform-origin: left center;
+    animation: aurea-linha 1.35s ease-in-out both;
+}
+
+.entrada-aurea-saltar {
+    position: absolute;
+    right: max(20px, env(safe-area-inset-right));
+    bottom: max(22px, env(safe-area-inset-bottom));
+    padding: 10px 16px;
+    border: 1px solid rgba(214, 180, 120, .5);
+    border-radius: 7px;
+    background: #101414;
+    color: #e2c99e;
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    pointer-events: auto;
+}
+
+.entrada-aurea-saltar:hover,
+.entrada-aurea-saltar:focus-visible {
+    background: #123c44;
+    outline: 2px solid #d6b478;
+    outline-offset: 3px;
+}
+
+@keyframes aurea-luz {
+    to { transform: translateX(100%); }
+}
+
+@keyframes aurea-revelar {
+    from { opacity: 0; transform: translateY(9px) scale(.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes aurea-linha {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .entrada-aurea { display: none !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .entrada-aurea.entrada-aurea-teste {
+        display: grid !important;
+        transition: none;
+    }
+
+    .entrada-aurea-teste::before,
+    .entrada-aurea-teste .entrada-aurea-conteudo,
+    .entrada-aurea-teste .entrada-aurea-linha::after {
+        animation: none;
+    }
+}

@@ -1,0 +1,197 @@
+.banner-concelhos {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-height: 340px;
+    padding: 45px 25px;
+    background:
+        linear-gradient(
+            110deg,
+            rgba(10, 14, 14, 0.85),
+            rgba(18, 60, 68, 0.45)
+        ),
+        url('../imagens/concelhos/porto.jpg');
+    background-color: #123c44;
+    background-size: cover;
+    background-position: center;
+    color: white;
+    border: 1px solid rgba(214, 180, 120, 0.45);
+    border-radius: 22px;
+    margin-bottom: 45px;
+}
+
+.banner-concelhos h1 {
+    font-size: clamp(30px, 5vw, 48px);
+    letter-spacing: -1px;
+    line-height: 1.2;
+    margin: 8px 0 15px;
+}
+
+.banner-concelhos p {
+    color: #e2e8f0;
+    font-size: 17px;
+    margin: 0;
+}
+
+.grelha-concelhos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.cartao-concelho {
+    background: white;
+    border: 1px solid #e4e5e0;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+    transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+}
+
+.cartao-concelho:hover {
+    transform: translateY(-5px);
+    border-color: #d6b478;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+}
+
+.imagem-concelho {
+    display: block;
+    position: relative;
+    height: 280px;
+    overflow: hidden;
+    background: linear-gradient(135deg, #101414, #123c44);
+}
+
+.imagem-concelho img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s;
+}
+
+.cartao-concelho:hover .imagem-concelho img {
+    transform: scale(1.05);
+}
+
+.imagem-concelho::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        transparent 45%,
+        rgba(0, 0, 0, 0.50)
+    );
+    pointer-events: none;
+}
+
+.distrito-concelho {
+    position: absolute;
+    bottom: 18px;
+    left: 18px;
+    z-index: 1;
+    background: rgba(16, 20, 20, 0.90);
+    color: #f0d7a4;
+    border: 1px solid #d6b478;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 7px 14px;
+    border-radius: 20px;
+}
+
+.corpo-concelho {
+    padding: 25px;
+    border-top: 3px solid var(--dourado);
+}
+
+.corpo-concelho h2 {
+    font-size: 28px;
+    letter-spacing: -0.5px;
+    margin: 0 0 10px;
+}
+
+.corpo-concelho h2 a {
+    color: var(--principal);
+    text-decoration: none;
+}
+
+.corpo-concelho h2 a:hover {
+    color: var(--principal-claro);
+}
+
+.quantidade-concelho {
+    color: var(--secundario);
+    font-size: 15px;
+    margin: 0 0 22px;
+}
+
+.quantidade-concelho strong {
+    color: var(--principal);
+    font-size: 22px;
+    margin-right: 4px;
+}
+
+.credito-foto {
+    font-size: 11px;
+    color: var(--secundario);
+    margin: 15px 0 0;
+}
+
+.credito-foto a {
+    color: var(--secundario);
+}
+
+.voltar-concelhos {
+    display: inline-block;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--principal-claro);
+    text-decoration: none;
+    margin-bottom: 25px;
+}
+
+.voltar-concelhos:hover {
+    text-decoration: underline;
+}
+
+.banner-local {
+    min-height: 250px;
+    background: linear-gradient(110deg, #101414, #123c44);
+}
+
+.outros-concelhos {
+    width: fit-content;
+    padding: 14px 28px;
+    margin: 40px auto 0;
+}
+
+@media (max-width: 700px) {
+    .grelha-concelhos {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+    }
+
+    .imagem-concelho {
+        height: 230px;
+    }
+
+    .banner-concelhos {
+        min-height: 250px;
+        border-radius: 15px;
+        margin-bottom: 30px;
+    }
+
+    .banner-concelhos p {
+        font-size: 15px;
+    }
+
+    .corpo-concelho {
+        padding: 20px;
+    }
+
+    .outros-concelhos {
+        width: 100%;
+    }
+}

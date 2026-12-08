@@ -1,0 +1,58 @@
+@media (prefers-reduced-motion: no-preference) {
+    .aurea-revelar {
+        animation: aurea-entrada-suave 620ms cubic-bezier(.22, 1, .36, 1) both;
+        animation-delay: var(--aurea-atraso, 0ms);
+    }
+
+    @keyframes aurea-entrada-suave {
+        from {
+            opacity: 0.25;
+            translate: 0 18px;
+        }
+        to {
+            opacity: 1;
+            translate: 0 0;
+        }
+    }
+
+    .aurea-cartao img {
+        transition: transform 450ms cubic-bezier(.22, 1, .36, 1);
+    }
+
+    .aurea-cartao .aurea-moldura-foto {
+        overflow: hidden;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        .aurea-cartao {
+            transition: box-shadow 280ms ease, transform 280ms ease;
+        }
+
+        .aurea-cartao:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px rgba(16, 20, 20, 0.12);
+        }
+
+        .aurea-cartao:hover .aurea-moldura-foto > img {
+            transform: scale(1.045);
+        }
+
+        .aurea-cartao:hover > img {
+            transform: scale(1.025);
+        }
+
+        .aurea-cartao .botao-detalhes {
+            transition: background-color 250ms ease, color 250ms ease, border-color 250ms ease, box-shadow 250ms ease;
+        }
+
+        .aurea-cartao .botao-detalhes:hover {
+            box-shadow: 0 0 13px rgba(197, 165, 114, .28);
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .aurea-revelar {
+        animation: none;
+    }
+}
