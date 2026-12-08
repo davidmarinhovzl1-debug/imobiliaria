@@ -9,6 +9,13 @@
     <div class="rodape-links">
         <a href="{{ route('imoveis.index') }}">Imóveis</a>
         <a href="{{ route('concelhos.index') }}">Concelhos</a>
+        <a href="{{ route('contactos.index') }}">Contactos</a>
+    </div>
+
+    <div class="rodape-contactos">
+        <span>{{ config('aurea.telefone') }}</span>
+        <span>{{ config('aurea.email') }}</span>
+        <small>Contactos de um projeto académico · Email ilustrativo</small>
     </div>
 
     <div class="rodape-creditos">

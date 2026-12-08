@@ -15,5 +15,9 @@
            @class(['ativo' => request()->routeIs('concelhos.*')])>
             Concelhos
         </a>
+        <a href="{{ route('contactos.index') }}"
+           @class(['ativo' => request()->routeIs('contactos.*')])>
+            Contactos
+        </a>
     </nav>
 </header>

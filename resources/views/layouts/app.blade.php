@@ -9,6 +9,7 @@
     <link rel="icon" type="image/png" href="{{ asset('imagens/logo.png') }}">
     <link rel="stylesheet" href="{{ asset('css/estilo.css') }}">
     <link rel="stylesheet" href="{{ asset('css/marca.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/contactos.css') }}">
     <link rel="stylesheet" href="{{ asset('css/animacoes.css') }}">
 <script defer src="{{ asset('js/animacoes.js') }}"></script>
 <link rel="stylesheet" href="{{ asset('css/entrada-aurea.css') }}">

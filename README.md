@@ -31,6 +31,8 @@ O projeto pretende proporcionar uma experiência de navegação simples, moderna
 - Interface responsiva.
 - Animações e transições visuais.
 - Página de erro 404 personalizada.
+- Página de contactos e formulário demonstrativo com validação.
+- Pedido de informações associado a um imóvel.
 
 ## Tecnologias utilizadas
 
@@ -140,6 +142,10 @@ Atenção: este comando elimina as tabelas existentes na base de dados configura
 **9.** Abrir o navegador no endereço:
 
 http://127.0.0.1:8000
+
+## Contactos
+
+A página de contactos é uma demonstração académica. O email apresentado é ilustrativo. O formulário valida os campos, mas não envia mensagens nem guarda os pedidos permanentemente. Devem ser utilizados dados fictícios nos testes. Os contactos apresentados podem ser configurados no ficheiro `config/aurea.php`.
 
 ## Fotografias e localização dos imóveis
 

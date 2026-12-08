@@ -212,6 +212,14 @@
                 </dl>
             </aside>
         </div>
+        <section class="contacto-imovel">
+            <div>
+                <span class="contacto-sobretitulo">FALE CONNOSCO</span>
+                <h2>Interessado neste imóvel?</h2>
+                <p>Solicite informações através do formulário demonstrativo.</p>
+            </div>
+            <a class="contacto-botao" href="{{ route('contactos.index', ['imovel' => $imovel->id]) }}">Solicitar informações &#8594;</a>
+        </section>
         @include('partials.experiencia-imovel')
         <a class="botao-detalhes voltar-final" href="{{ route('imoveis.index') }}">Explorar outros imóveis</a>
     </div>
